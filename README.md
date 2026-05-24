@@ -25,38 +25,38 @@ Built with **FastAPI** (backend), **HTML/CSS/JavaScript** (frontend), **ChromaDB
 ## How It Works
 
 +---------------------------+
-|      File Upload         |
-|   PDF / DOCX / TXT       |
+|      File Upload          |
+|   PDF / DOCX / TXT        |
 +---------------------------+
             |
             v
 +---------------------------+
-|   Text Extraction        |
+|   Text Extraction         |
 +---------------------------+
             |
             v
 +---------------------------+
-| Token-based Chunking     |
+| Token-based Chunking      |
 +---------------------------+
             |
             v
 +---------------------------+
-|   Generate Embeddings    |
+|   Generate Embeddings     |
 +---------------------------+
             |
             v
 +---------------------------+
-|  ChromaDB (Vector Store) |
+|  ChromaDB (Vector Store)  |
 +---------------------------+
             |
             v
 +---------------------------+
-|        Groq LLM          |
+|        Groq LLM           |
 +---------------------------+
             |
             v
 +---------------------------+
-|      Final Answer        |
+|      Final Answer         |
 +---------------------------+
 ```
 
