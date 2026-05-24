@@ -1,0 +1,14 @@
+RAG Chatbot Sample Document
+
+This is a sample text file for testing the RAG chatbot.
+
+The application uses Retrieval-Augmented Generation to answer questions based on uploaded documents.
+
+Key features:
+- Upload PDF, DOCX, and TXT files
+- Text is extracted, split into chunks, and embedded
+- Embeddings are stored in ChromaDB vector database
+- Questions retrieve the most relevant chunks
+- Groq LLM generates answers using retrieved context and chat history
+
+To test, upload this file and ask: "What file types are supported?" or "How does the RAG pipeline work?"
