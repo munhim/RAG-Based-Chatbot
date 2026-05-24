@@ -22,20 +22,42 @@ Built with **FastAPI** (backend), **HTML/CSS/JavaScript** (frontend), **ChromaDB
 ## How It Works
 
 ```
-┌─────────────┐     ┌──────────────────┐     ┌─────────────┐
-│   Upload    │────▶│ Extract text     │────▶│ Token-based │
-│  (1 file)   │     │ PDF/DOCX/TXT     │     │  chunking   │
-└─────────────┘     └──────────────────┘     └──────┬──────┘
-                                                    │
-                                                    ▼
-┌─────────────┐     ┌──────────────────┐     ┌─────────────┐
-│   Answer    │◀────│  Groq LLM        │◀────│  ChromaDB   │
-│  (Groq)     │     │  + chat history  │     │  (vectors)  │
-└─────────────┘     └──────────────────┘     └──────▲──────┘
-       ▲                      ▲                    │
-       │                      │                    │
-       └──────────────────────┴────────────────────┘
-                    User question → embed → top-K search
+## How It Works
+
++---------------------------+
+|      File Upload         |
+|   PDF / DOCX / TXT       |
++---------------------------+
+            |
+            v
++---------------------------+
+|   Text Extraction        |
++---------------------------+
+            |
+            v
++---------------------------+
+| Token-based Chunking     |
++---------------------------+
+            |
+            v
++---------------------------+
+|   Generate Embeddings    |
++---------------------------+
+            |
+            v
++---------------------------+
+|  ChromaDB (Vector Store) |
++---------------------------+
+            |
+            v
++---------------------------+
+|        Groq LLM          |
++---------------------------+
+            |
+            v
++---------------------------+
+|      Final Answer        |
++---------------------------+
 ```
 
 1. **Ingest** — Text is extracted, split into overlapping **token-based** chunks, embedded locally, and stored in ChromaDB with a `session_id`.
@@ -62,7 +84,7 @@ Built with **FastAPI** (backend), **HTML/CSS/JavaScript** (frontend), **ChromaDB
 ## Project Structure
 
 ```
-DD_Task/
+RAG-Based-Chatbot/
 ├── backend/
 │   ├── main.py                 # FastAPI app, CORS, static files
 │   ├── config.py               # Environment variables and paths
@@ -109,7 +131,7 @@ DD_Task/
 ### 1. Clone or open the project
 
 ```bash
-cd DD_Task
+cd RAG-Based-Chatbot
 ```
 
 ### 2. Create a virtual environment
@@ -151,7 +173,7 @@ GROQ_API_KEY=gsk_your_actual_key_here
 
 ### 5. Run the server
 
-From the project root (`DD_Task`):
+From the project root (`RAG-Based-Chatbot`):
 
 ```bash
 uvicorn backend.main:app --reload --host 0.0.0.0 --port 8000
